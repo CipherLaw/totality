@@ -15,7 +15,8 @@
     "totality.html"
   ],
   "scripts": {
-    "test": "node --test test/*.mjs"
+    "test": "node --test test/*.mjs",
+    "preview:image": "node scripts/preview.mjs"
   },
   "devDependencies": {
     "playwright": "^1.66.0"

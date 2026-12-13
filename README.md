@@ -2,9 +2,9 @@
 
 A light and dark switch by [CipherLaw](https://www.cipher.law/) that sweeps a solar eclipse across the page. Tap for a continuous transition, or drag to move the shadow yourself. Hold the lens halfway to catch the diamond ring.
 
-[Try the switch on cipher.law](https://www.cipher.law/) or open [index.html](index.html) from a local checkout. The demo works offline.
+**[Try the interactive demo →](https://cipherlaw.github.io/totality/)** · [See it on cipher.law](https://www.cipher.law/)
 
-[![Totality at the midpoint, with a diamond of light on the glass switch and a gold arc crossing the indigo page](preview.png)](https://www.cipher.law/)
+[![Open the live demo. Totality at the midpoint, with a diamond of light on the switch and a gold arc across the page.](preview.png)](https://cipherlaw.github.io/totality/)
 
 ## Add it to a page
 
@@ -60,7 +60,9 @@ The controller uses one animation frame loop for the lens and the corona. The sa
 
 ## Development
 
-Run `npm ci`, `npx playwright install chromium` and `npm test`. To use an installed Chrome, run `CHANNEL=chrome npm test` after installing the dependencies.
+Open [index.html](index.html) locally to try the demo offline. GitHub Pages serves the same file from `main`.
+
+Run `npm ci`, `npx playwright install chromium` and `npm test`. To use an installed Chrome, run `CHANNEL=chrome npm test` after installing the dependencies. Run `npm run preview:image` to capture the README image from the demo.
 
 Totality builds on [CipherLaw/Eclipse](https://github.com/CipherLaw/eclipse/tree/989c7d8e3944195910f72cbe46a4770569257588) and keeps its button markup and storage convention. Load only one controller per page. The original switch design was inspired by [Matteo’s animation](https://x.com/matteodotsui/status/2131776178218561556).
 

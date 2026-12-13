@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Totality · A draggable solar eclipse</title>
+  <script src="totality.js" data-key="totality-demo" data-sync="tabs"></script>
+  <link rel="stylesheet" href="totality.css">
+  <style>
+    :root {
+      --totality-day: #f8f6ef;
+      --totality-night: #0c1020;
+      --totality-day-ink: #1d2838;
+      --totality-night-ink: #f3efe6;
+    }
+    body {
+      margin: 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--totality-paper);
+      color: var(--totality-ink);
+      font: 16px/1.55 system-ui, sans-serif;
+      text-align: center;
+    }
+    header, footer {
+      margin: 0 5vw;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-color: color-mix(in srgb, currentColor 20%, transparent);
+    }
+    header, .label {
+      text-transform: uppercase;
+      font: 12px/1.5 ui-monospace, monospace;
+      letter-spacing: .14em;
+    }
+    header { border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+    footer {
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      font-size: 14px;
+    }
+    a { color: inherit; text-underline-offset: .3em; }
+    main {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: clamp(20px, 4vh, 46px);
+      padding: 64px 20px;
+      isolation: isolate;
+    }
+    main::before, main::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: clamp(420px, 72vmin, 870px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      color: color-mix(in srgb, currentColor 17%, transparent);
+      border: 1px solid;
+      box-shadow: 0 0 0 22px var(--totality-paper), 0 0 0 23px currentColor;
+    }
+    main::after {
+      border: 0;
+      box-shadow: none;
+      background: repeating-conic-gradient(currentColor 0 .16deg, transparent .16deg 3deg);
+      mask-image: radial-gradient(circle closest-side, transparent 96%, black 96.2%);
+    }
+    h1 { margin: 0; font: 400 clamp(72px, 15vmin, 168px)/1 Georgia, serif; letter-spacing: -.065em; }
+    p { margin: 0; }
+    button.eclipse { --eclipse-width: clamp(196px, 36vmin, 300px); --eclipse-focus: currentColor; }
+  </style>
+</head>
+<body>
+  <header><span>CipherLaw</span><a href="https://github.com/CipherLaw/totality">Source ↗</a></header>
+  <main>
+    <p class="label">A solar eclipse</p>
+    <h1>Totality</h1>
+<button class="eclipse" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+  <span class="ec-track" aria-hidden="true">
+    <svg class="ec-sun" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <circle cx="16" cy="16" r="6.2"/>
+      <path d="M16 1v3m0 24v3M1 16h3m24 0h3M5.4 5.4l2.2 2.2m16.8 16.8 2.2 2.2M5.4 26.6l2.2-2.2M24.4 7.6l2.2-2.2"/>
+    </svg>
+    <svg class="ec-moon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+      <path d="M17 1.7A14.5 14.5 0 1 0 30.3 18 11 11 0 0 1 17 1.7Z"/>
+    </svg>
+    <span class="ec-lens">
+      <span class="ec-orbit">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+          <path d="M24 2v5m0 34v5M2 24h5m34 0h5M8.44 8.44l3.54 3.54m24.04 24.04 3.54 3.54M8.44 39.56l3.54-3.54m24.04-24.04 3.54-3.54"/>
+        </svg>
+        <span class="ec-disc"></span>
+        <span class="ec-ring"></span>
+      </span>
+    </span>
+  </span>
+</button>
+
+    <p>Tap to switch themes.<br>Drag slowly to hold the eclipse.</p>
+  </main>
+  <footer>
+    <a href="https://cipher.law/">cipher.law</a>
+    <a href="https://github.com/CipherLaw/eclipse">Based on Eclipse ↗</a>
+  </footer>
+</body>
+</html>

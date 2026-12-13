@@ -1,0 +1,19 @@
+{
+  "name": "@cipherlaw/totality",
+  "version": "0.1.0",
+  "description": "A draggable light and dark switch that sweeps a solar eclipse across the page.",
+  "repository": "github:CipherLaw/totality",
+  "style": "totality.css",
+  "files": [
+    "totality.js",
+    "totality.css",
+    "totality.html"
+  ],
+  "scripts": {
+    "test": "node --test test/*.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  },
+  "private": true
+}

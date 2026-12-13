@@ -63,3 +63,7 @@ The controller uses one animation frame loop for the lens and the corona. The sa
 Run `npm ci`, `npx playwright install chromium` and `npm test`. To use an installed Chrome, run `CHANNEL=chrome npm test` after installing the dependencies.
 
 Totality builds on [CipherLaw/Eclipse](https://github.com/CipherLaw/eclipse/tree/989c7d8e3944195910f72cbe46a4770569257588) and keeps its button markup and storage convention. Load only one controller per page. The original switch design was inspired by [Matteo’s animation](https://x.com/matteodotsui/status/2131776178218561556).
+
+## License
+
+[MIT](LICENSE) © 2026 Jim Denaro.

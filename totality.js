@@ -1,4 +1,4 @@
-/*! Totality 0.1.0 • github.com/CipherLaw/totality */
+/*! Totality 0.1.0 | © 2026 CipherLaw | https://www.cipher.law/ | MIT | https://github.com/CipherLaw/totality */
 (() => {
   'use strict';
   if (window.totality) return;
@@ -42,7 +42,7 @@
   }
 
   function share() {
-    // Compatible with existing Tri-light tabs using the same storage prefix.
+    // Keep the message format compatible with older tabs on the same channel.
     try { channel?.postMessage({ choice, contrast: null }); } catch {}
   }
 

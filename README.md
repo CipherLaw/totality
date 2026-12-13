@@ -1,10 +1,10 @@
 # Totality 🌘
 
-A light and dark switch that sweeps a solar eclipse across the page. Tap for a continuous transition, or drag to move the shadow yourself. Hold the lens halfway to catch the diamond ring.
+A light and dark switch by [CipherLaw](https://www.cipher.law/) that sweeps a solar eclipse across the page. Tap for a continuous transition, or drag to move the shadow yourself. Hold the lens halfway to catch the diamond ring.
 
 [Try the switch on cipher.law](https://www.cipher.law/) or open [index.html](index.html) from a local checkout. The demo works offline.
 
-![Totality at the midpoint, with a diamond of light on the glass switch and a gold arc crossing the indigo page](preview.png)
+[![Totality at the midpoint, with a diamond of light on the glass switch and a gold arc crossing the indigo page](preview.png)](https://www.cipher.law/)
 
 ## Add it to a page
 
@@ -66,4 +66,4 @@ Totality builds on [CipherLaw/Eclipse](https://github.com/CipherLaw/eclipse/tree
 
 ## License
 
-[MIT](LICENSE) © 2026 Jim Denaro.
+Copyright © 2026 [CipherLaw](https://www.cipher.law/). Released under the [MIT License](LICENSE).

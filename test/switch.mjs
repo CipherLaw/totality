@@ -1,3 +1,4 @@
+// Totality browser tests | © 2026 CipherLaw | https://www.cipher.law/ | MIT
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

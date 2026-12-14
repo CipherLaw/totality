@@ -36,7 +36,7 @@ test('follows the OS until keyboard override, persists on reload, resets to syst
   await button(page).press('Space');
   assert.equal(await button(page).getAttribute('aria-checked'), 'false');
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
-  assert.equal(await page.locator('.eclipse').evaluate(el => el.style.getPropertyValue('--ec-p')), '');
+  assert.equal(await page.locator('.totality').evaluate(el => el.style.getPropertyValue('--totality-p')), '');
   await page.reload();
   assert.deepEqual(await state(page), { choice: 'light', theme: 'light' });
   await page.evaluate(() => totality.set('system'));
@@ -48,7 +48,7 @@ test('crosses totality and settles in both directions', async t => {
   const page = await open(t);
   for (const target of ['dark', 'light']) {
     await button(page).click();
-    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.ec-ring')).opacity) > .9);
+    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('.totality-ring')).opacity) > .9);
     await waitTheme(page, target);
     await idle(page);
     assert.equal(await button(page).getAttribute('aria-checked'), String(target === 'dark'));
@@ -89,7 +89,7 @@ test('touch still works with blocked storage and without view transitions', asyn
 
 async function idle(page) {
   await page.waitForFunction(() => !document.querySelector('.sky-shadow, [data-sky]')
-    && !document.querySelector('.eclipse').style.getPropertyValue('--ec-p'));
+    && !document.querySelector('.totality').style.getPropertyValue('--totality-p'));
 }
 
 async function startDrag(page) {
@@ -109,10 +109,10 @@ test('drag crosses center continuously, lights the diamond and reverses without 
   const positions = [];
   for (const fraction of [.45, .48, .5, .52, .55]) {
     await move(fraction);
-    positions.push(await button(page).evaluate(el => Number(el.style.getPropertyValue('--ec-p'))));
+    positions.push(await button(page).evaluate(el => Number(el.style.getPropertyValue('--totality-p'))));
     if (fraction === .5) {
       assert.equal(await page.locator('.sky-shadow').count(), 1);
-      assert.equal(await page.locator('.ec-ring').evaluate(el => getComputedStyle(el, '::after').opacity), '0.78');
+      assert.equal(await page.locator('.totality-ring').evaluate(el => getComputedStyle(el, '::after').opacity), '0.78');
     }
   }
   assert.ok(positions.every((p, i) => !i || p > positions[i - 1]));
@@ -143,4 +143,17 @@ test('forced colors skip the overlay and follow the device at startup', async t 
   await button(page).press('Enter');
   assert.equal((await state(page)).theme, 'light');
   assert.equal(await page.locator('.sky-shadow').count(), 0);
+});
+
+test('default storage and markup use Totality', async t => {
+  const page = await open(t, { reducedMotion: 'reduce' });
+  await page.context().unrouteAll();
+  await page.route('https://switch.test/**', route => route.fulfill({
+    contentType: 'text/html',
+    body: '<!doctype html><script>' + file('totality.js') + '</script>' + html
+  }));
+  await page.reload();
+  assert.equal(await button(page).getAttribute('class'), 'totality');
+  await button(page).press('Space');
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('totality-theme')), 'dark');
 });

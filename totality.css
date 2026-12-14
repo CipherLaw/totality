@@ -1,14 +1,14 @@
-/*! Totality 0.1.0 | © 2026 CipherLaw | https://www.cipher.law/ | MIT | https://github.com/CipherLaw/totality */
-/* The lens moves one half-track. --ec-p runs from daylight (0) to night (1). */
-button.eclipse {
-  --ec-p: 0;
-  --ec-edge: max(.8px, .005em);
+/*! Totality 0.2.0 | © 2026 CipherLaw | https://www.cipher.law/ | MIT | https://github.com/CipherLaw/totality */
+/* The lens moves one half-track. --totality-p runs from daylight (0) to night (1). */
+button.totality {
+  --totality-p: 0;
+  --totality-edge: max(.8px, .005em);
   display: inline-grid;
   place-items: center;
   flex: none;
   vertical-align: middle;
   position: relative;
-  font-size: var(--eclipse-width, 112px);
+  font-size: var(--totality-width, 112px);
   line-height: 1;
   width: 1em;
   height: max(44px, .43em);
@@ -22,9 +22,9 @@ button.eclipse {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
-:root[data-theme="dark"] button.eclipse { --ec-p: 1; }
-button.eclipse:focus-visible { outline: 2px solid var(--eclipse-focus, Highlight); outline-offset: 4px; }
-button.eclipse :where(span,svg) {
+:root[data-theme="dark"] button.totality { --totality-p: 1; }
+button.totality:focus-visible { outline: 2px solid var(--totality-focus, Highlight); outline-offset: 4px; }
+button.totality :where(span,svg) {
   display: block;
   position: absolute;
   box-sizing: border-box;
@@ -32,10 +32,10 @@ button.eclipse :where(span,svg) {
   pointer-events: none;
   font-size: inherit;
 }
-.eclipse .ec-track {
-  --night: clamp(0, (var(--ec-p) - .23) * 3.8, 1);
-  --total: clamp(0, 1 - max(var(--ec-p) - .5, .5 - var(--ec-p)) * 5, 1);
-  --wax: clamp(0, (var(--ec-p) - .52) * 3.5, 1);
+.totality .totality-track {
+  --night: clamp(0, (var(--totality-p) - .23) * 3.8, 1);
+  --total: clamp(0, 1 - max(var(--totality-p) - .5, .5 - var(--totality-p)) * 5, 1);
+  --wax: clamp(0, (var(--totality-p) - .52) * 3.5, 1);
   width: 100%;
   height: .43em;
   border-radius: 1em;
@@ -47,7 +47,7 @@ button.eclipse :where(span,svg) {
   box-shadow: 0 .011em .035em #20150c26, inset 0 0 .032em #09060433;
   isolation: isolate;
 }
-.eclipse .ec-track::before, .eclipse .ec-lens::before {
+.totality .totality-track::before, .totality .totality-lens::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -58,30 +58,30 @@ button.eclipse :where(span,svg) {
   opacity: calc(1 - var(--night));
   box-shadow: inset 0 0 .035em #6e554332, inset 0 .006em .012em #fff8;
 }
-.eclipse .ec-track::after, .eclipse .ec-lens::after {
+.totality .totality-track::after, .totality .totality-lens::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: var(--ec-edge);
+  padding: var(--totality-edge);
   background: linear-gradient(148deg, #fff 8%, #fff2 42%, #fff6 62%, #fff9ec 85%, #fff2);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
-.eclipse .ec-sun, .eclipse .ec-moon {
+.totality .totality-sun, .totality .totality-moon {
   width: max(.1em, 15px);
   height: auto;
   top: 50%;
   transform: translate(-50%,-50%);
 }
-.eclipse .ec-sun { left: 25.5%; color: #f5eee7; opacity: clamp(0, (var(--ec-p) - .68) * 2.9, .9); }
-.eclipse .ec-moon { left: 74.5%; color: #50473f; opacity: clamp(0, (.32 - var(--ec-p)) * 2.9, .9); }
-.eclipse .ec-lens {
+.totality .totality-sun { left: 25.5%; color: #f5eee7; opacity: clamp(0, (var(--totality-p) - .68) * 2.9, .9); }
+.totality .totality-moon { left: 74.5%; color: #50473f; opacity: clamp(0, (.32 - var(--totality-p)) * 2.9, .9); }
+.totality .totality-lens {
   inset: 6% auto 6% 2.6%;
   width: 46.8%;
   border-radius: 1em;
-  transform: translateX(calc(var(--ec-p) * 102.56%));
+  transform: translateX(calc(var(--totality-p) * 102.56%));
   background:
     radial-gradient(ellipse at 86% 97%, #ffe2c857, transparent 40%),
     linear-gradient(148deg, transparent 65%, #ffeadc14 65.5%, transparent 83%),
@@ -90,17 +90,17 @@ button.eclipse :where(span,svg) {
   backdrop-filter: blur(.018em);
   box-shadow: inset 0 0 .024em .002em #ffffff52, inset -.008em -.008em .014em #ffefd83d, 0 .008em .024em #110c0859, .012em .012em .055em #150d0529;
 }
-.eclipse .ec-lens::before {
+.totality .totality-lens::before {
   background:
     linear-gradient(146deg, transparent 46%, #fff2 46.5%, transparent 77%),
     linear-gradient(30deg, #f1e5d8d9, #e7ddd6c9 56%, #f7ede4b8);
   box-shadow: inset 0 .012em .02em #53494175, inset 0 -.008em .016em #fffb, inset .004em -.005em .008em #fff6;
 }
-.eclipse .ec-lens::after {
+.totality .totality-lens::after {
   padding: max(1px, .006em);
   background: linear-gradient(145deg, #fff 10%, #fff5 32%, #fff2 65%, #fff8ef 86%, #fffc);
 }
-.eclipse .ec-orbit {
+.totality .totality-orbit {
   width: max(.145em, 22px);
   aspect-ratio: 1;
   top: 50%;
@@ -109,18 +109,18 @@ button.eclipse :where(span,svg) {
   border-radius: inherit;
   background: radial-gradient(circle, rgb(246 192 115 / calc(.3 * var(--total))), transparent 70%);
 }
-.eclipse .ec-orbit svg {
+.totality .totality-orbit svg {
   width: 100%;
   height: 100%;
   color: #2b2522;
-  opacity: clamp(0, (.45 - var(--ec-p)) * 7, 1);
+  opacity: clamp(0, (.45 - var(--totality-p)) * 7, 1);
   transform: scale(calc(1 - var(--total) * .18));
 }
-.eclipse .ec-disc, .eclipse .ec-ring { inset: 7%; border-radius: 50%; }
-.eclipse .ec-disc {
-  transform: scale(clamp(.52, .52 + (var(--ec-p) - .27) * 2.3, 1));
+.totality .totality-disc, .totality .totality-ring { inset: 7%; border-radius: 50%; }
+.totality .totality-disc {
+  transform: scale(clamp(.52, .52 + (var(--totality-p) - .27) * 2.3, 1));
 }
-.eclipse .ec-disc::before {
+.totality .totality-disc::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -129,7 +129,7 @@ button.eclipse :where(span,svg) {
   filter: brightness(calc(1 - var(--total) * .5));
   opacity: calc(1 - var(--wax));
 }
-.eclipse .ec-disc::after {
+.totality .totality-disc::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -138,16 +138,16 @@ button.eclipse :where(span,svg) {
   -webkit-mask-image: radial-gradient(circle at calc(50% + var(--wax) * 27%) calc(50% - var(--wax) * 28%), transparent calc(49% - var(--wax) * 8%), black calc(51% - var(--wax) * 8%));
   mask-image: radial-gradient(circle at calc(50% + var(--wax) * 27%) calc(50% - var(--wax) * 28%),
     transparent calc(50% - var(--wax) * 8% - 1%), black calc(50% - var(--wax) * 8% + 1%));
-  opacity: clamp(0, (var(--ec-p) - .5) * 24, 1);
+  opacity: clamp(0, (var(--totality-p) - .5) * 24, 1);
 }
-.eclipse .ec-ring {
+.totality .totality-ring {
   opacity: clamp(0, (var(--total) - .18) * 1.95, 1);
   border: max(1px, .004em) solid #ffe6b6;
   border-bottom-color: #ffd18b;
   box-shadow: 0 0 .03em #ffca7b99, inset 0 0 .024em #ffa83829;
-  transform: rotate(calc((var(--ec-p) - .5) * 190deg));
+  transform: rotate(calc((var(--totality-p) - .5) * 190deg));
 }
-.eclipse .ec-ring::after {
+.totality .totality-ring::after {
   content: "";
   position: absolute;
   top: 15%;
@@ -159,39 +159,38 @@ button.eclipse :where(span,svg) {
   box-shadow: 0 0 .012em .005em white, 0 0 .035em .018em #ffda91;
 }
 @media (forced-colors: active) {
-  .eclipse .ec-track, .eclipse .ec-lens { outline: 1px solid ButtonText; }
-  .eclipse .ec-lens { background: Highlight; forced-color-adjust: none; }
-  .eclipse .ec-orbit, .eclipse .ec-lens::before { display: none; }
+  .totality .totality-track, .totality .totality-lens { outline: 1px solid ButtonText; }
+  .totality .totality-lens { background: Highlight; forced-color-adjust: none; }
+  .totality .totality-orbit, .totality .totality-lens::before { display: none; }
 }
 
 /* Slim the visible glass while preserving the button's full tap target. */
-button.eclipse .ec-track { height: max(32px, .32em); }
+button.totality .totality-track { height: max(32px, .32em); }
 @media (max-width: 520px) {
-  .eclipse { --eclipse-width: 96px; }
+  .totality { --totality-width: 96px; }
 }
 @media (max-width: 380px) {
-  .eclipse { --eclipse-width: 88px; }
+  .totality { --totality-width: 88px; }
 }
 
-/* Matte paper replaces the daylight layers. Eclipse fades them out during
-   travel, revealing the original metal underneath the eclipse and moon. */
+/* Matte paper fades as the switch travels, revealing metal beneath the ring and moon. */
 @media (forced-colors: none) {
-  .eclipse .ec-track::before {
+  .totality .totality-track::before {
     background: #f1f2f0;
     box-shadow: inset 0 0 0 1px #d8dad7;
   }
-  .eclipse .ec-lens::before {
+  .totality .totality-lens::before {
     background: #fff;
     box-shadow: 0 1px 3px #132a2c26, 0 0 0 .5px #182c3014;
   }
-  .eclipse :is(.ec-track, .ec-lens)::after { opacity: var(--night); }
-  :root[data-theme="light"] .eclipse :is(.ec-track, .ec-lens) { box-shadow: none; }
-  :root[data-theme="light"] .eclipse .ec-orbit {
+  .totality :is(.totality-track, .totality-lens)::after { opacity: var(--night); }
+  :root[data-theme="light"] .totality :is(.totality-track, .totality-lens) { box-shadow: none; }
+  :root[data-theme="light"] .totality .totality-orbit {
     --sun-ink: color-mix(in srgb, var(--totality-accent, #0b6e78), #2b2522 calc(100% * var(--night)));
   }
-  :root[data-theme="light"] .eclipse .ec-orbit svg { color: var(--sun-ink); }
-  :root[data-theme="light"] .eclipse .ec-disc::before { background: var(--sun-ink); }
-  .eclipse .ec-moon { color: #464c4d; }
+  :root[data-theme="light"] .totality .totality-orbit svg { color: var(--sun-ink); }
+  :root[data-theme="light"] .totality .totality-disc::before { background: var(--sun-ink); }
+  .totality .totality-moon { color: #464c4d; }
 }
 
 /* The host can use these colors for text, panels and page backgrounds. */
@@ -210,22 +209,22 @@ body[data-sky] {
 }
 body[data-sky="night"] { --totality-ink: var(--totality-night-ink, #ededea); }
 
-button.eclipse {
+button.totality {
   touch-action: pan-y pinch-zoom;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-button.eclipse.ec-drag { cursor: grabbing; }
+button.totality.totality-drag { cursor: grabbing; }
 
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :root body[data-sky="night"] .eclipse .ec-orbit svg { color:#2b2522; }
-  :root body[data-sky="night"] .eclipse .ec-disc::before { background:#211e1d; }
-  :root body[data-sky="day"] .eclipse .ec-orbit svg { color:#0b6e78; }
-  :root body[data-sky="day"] .eclipse .ec-disc::before { background:#0b6e78; }
-  body[data-sky] .ec-ring {
+  :root body[data-sky="night"] .totality .totality-orbit svg { color:#2b2522; }
+  :root body[data-sky="night"] .totality .totality-disc::before { background:#211e1d; }
+  :root body[data-sky="day"] .totality .totality-orbit svg { color:#0b6e78; }
+  :root body[data-sky="day"] .totality .totality-disc::before { background:#0b6e78; }
+  body[data-sky] .totality-ring {
     box-shadow:0 0 .035em #ffd481,inset 0 0 .024em #ffa83838,0 0 .13em .035em #ffbd564d;
   }
-  body[data-sky] button.eclipse::before {
+  body[data-sky] button.totality::before {
     content:"";
     position:absolute;
     pointer-events:none;
@@ -234,7 +233,7 @@ button.eclipse.ec-drag { cursor: grabbing; }
     opacity:var(--halo);
     background:radial-gradient(ellipse,#ffbd6a88 0%,#ffb6564d 24%,#ffbb531a 42%,transparent 70%);
   }
-  body[data-sky] button.eclipse.ec-drag:focus-visible { outline:none }
+  body[data-sky] button.totality.totality-drag:focus-visible { outline:none }
   .sky-shadow {
     pointer-events:none;
     position:fixed;
@@ -259,20 +258,20 @@ button.eclipse.ec-drag { cursor: grabbing; }
 }
 
 /* The existing one-pixel lens mask catches warm light only in transit. */
-body[data-sky] button.eclipse .ec-lens::after {
+body[data-sky] button.totality .totality-lens::after {
   --gold: rgb(255 197 102 / var(--totality));
   --glint: rgb(255 250 222 / var(--totality));
   opacity: max(var(--night), var(--totality));
   background:
-    conic-gradient(from var(--ec-angle), var(--gold), var(--glint) 12%, var(--gold) 21%, transparent 36%,
+    conic-gradient(from var(--totality-angle), var(--gold), var(--glint) 12%, var(--gold) 21%, transparent 36%,
       var(--gold) 56%, var(--glint) 64%, var(--gold) 69%, transparent 84%, var(--gold)),
     linear-gradient(145deg, #fff 10%, #fff5 32%, #fff2 65%, #fff8ef 86%, #fffc);
 }
 
 /* A diagonal reflection moves against the thumb. Thin the metal coating
    as the lens passes over the sun and moon, leaving the disk itself opaque. */
-body[data-sky] button.eclipse .ec-lens {
-  --shine: calc(124% - 122% * var(--ec-p));
+body[data-sky] button.totality .totality-lens {
+  --shine: calc(124% - 122% * var(--totality-p));
   --smoke: calc(1 - var(--totality));
   background:
     linear-gradient(112deg, transparent calc(var(--shine) - 24%),
@@ -289,30 +288,30 @@ body[data-sky] button.eclipse .ec-lens {
   -webkit-backdrop-filter: blur(calc(1.7px - 1.25px * var(--totality)));
   backdrop-filter: blur(calc(1.7px - 1.25px * var(--totality)));
 }
-body[data-sky] button.eclipse .ec-lens::before {
+body[data-sky] button.totality .totality-lens::before {
   opacity: calc((1 - var(--night)) * (1 - var(--totality)));
 }
-body[data-sky] button.eclipse .ec-track {
+body[data-sky] button.totality .totality-track {
   box-shadow: 0 0 .08em rgb(255 196 105 / calc(.28 * var(--totality)));
 }
 /* Bend the two etched marks inward as they emerge through the glass. */
-body[data-sky] .eclipse .ec-sun {
-  opacity: max(clamp(0, (var(--ec-p) - .68) * 2.9, .9), calc(.32 * var(--totality) * var(--totality)));
+body[data-sky] .totality .totality-sun {
+  opacity: max(clamp(0, (var(--totality-p) - .68) * 2.9, .9), calc(.32 * var(--totality) * var(--totality)));
   transform: translate(calc(-50% + 20% * var(--totality)), -50%) scaleX(calc(1 + .15 * var(--totality)));
 }
-body[data-sky] .eclipse .ec-moon {
-  opacity: max(clamp(0, (.32 - var(--ec-p)) * 2.9, .9), calc(.32 * var(--totality) * var(--totality)));
+body[data-sky] .totality .totality-moon {
+  opacity: max(clamp(0, (.32 - var(--totality-p)) * 2.9, .9), calc(.32 * var(--totality) * var(--totality)));
   color: color-mix(in srgb, #464c4d, #ffedd8 calc(100% * var(--totality)));
   transform: translate(calc(-50% - 20% * var(--totality)), -50%) scaleX(calc(1 + .15 * var(--totality)));
 }
 
 /* Keep the diamond on the ring and fade it with the existing halo so
    the highlight follows the gesture in either direction. */
-body[data-sky] button.eclipse .ec-ring {
-  transform: rotate(calc(var(--ec-angle) * 2.4));
+body[data-sky] button.totality .totality-ring {
+  transform: rotate(calc(var(--totality-angle) * 2.4));
 }
-body[data-sky] button.eclipse .ec-ring::before,
-body[data-sky] button.eclipse .ec-ring::after {
+body[data-sky] button.totality .totality-ring::before,
+body[data-sky] button.totality .totality-ring::after {
   content: "";
   position: absolute;
   left: 88%;
@@ -320,7 +319,7 @@ body[data-sky] button.eclipse .ec-ring::after {
   transform: translate(-50%, -50%);
   opacity: calc(.78 * var(--halo));
 }
-body[data-sky] button.eclipse .ec-ring::before {
+body[data-sky] button.totality .totality-ring::before {
   width: .28em;
   aspect-ratio: 1;
   background:
@@ -328,7 +327,7 @@ body[data-sky] button.eclipse .ec-ring::before {
     radial-gradient(ellipse 3.5% 38%, #fff, #fff1bdab 32%, transparent),
     radial-gradient(closest-side, #fff9dbed, #ffcb6699 23%, #ff9a2a44 49%, transparent 90%);
 }
-body[data-sky] button.eclipse .ec-ring::after {
+body[data-sky] button.totality .totality-ring::after {
   width: .037em;
   box-shadow: 0 0 .014em .008em #fff, 0 0 .04em .016em #ffdc84;
 }

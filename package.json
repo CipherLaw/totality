@@ -1,7 +1,7 @@
 {
   "name": "@cipherlaw/totality",
-  "version": "0.1.0",
-  "description": "A draggable light and dark switch that sweeps a solar eclipse across the page.",
+  "version": "0.2.0",
+  "description": "A draggable light and dark switch that sweeps a golden arc across the page.",
   "author": {
     "name": "CipherLaw",
     "url": "https://www.cipher.law/"

@@ -1,10 +1,10 @@
-/*! Totality 0.1.0 | © 2026 CipherLaw | https://www.cipher.law/ | MIT | https://github.com/CipherLaw/totality */
+/*! Totality 0.2.0 | © 2026 CipherLaw | https://www.cipher.law/ | MIT | https://github.com/CipherLaw/totality */
 (() => {
   'use strict';
   if (window.totality) return;
   const root = document.documentElement;
   const options = document.currentScript?.dataset || {};
-  const prefix = options.key || 'eclipse';
+  const prefix = options.key || 'totality';
   const key = prefix + '-theme';
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const manual = value => value === 'dark' || value === 'light';
@@ -67,7 +67,7 @@
   window.totality = { get, set: value => set(value) };
 
   function init() {
-    button = document.querySelector('button.eclipse');
+    button = document.querySelector('button.totality');
     if (!button) return;
     reflect();
     enable(button);
@@ -102,8 +102,8 @@
 
     function paint(value) {
       p = clamp(value);
-      button.style.setProperty('--ec-p', p);
-      button.style.setProperty('--ec-angle', (p - .5) * 190 + 'deg');
+      button.style.setProperty('--totality-p', p);
+      button.style.setProperty('--totality-angle', (p - .5) * 190 + 'deg');
       if (calm.matches) return;
       const day = clamp(1 - 2 * p);
       const night = clamp(2 * p - 1);
@@ -122,7 +122,7 @@
       const id = gesture?.id;
       gesture = null;
       if (id != null && button.hasPointerCapture(id)) button.releasePointerCapture(id);
-      button.classList.remove('ec-drag');
+      button.classList.remove('totality-drag');
     }
 
     resetGesture = reset;
@@ -134,7 +134,7 @@
       layer.remove();
       delete sky.dataset.sky;
       for (const key of ['--totality', '--day', '--nightfall']) sky.style.removeProperty(key);
-      for (const key of ['--ec-p', '--ec-angle', '--halo']) button.style.removeProperty(key);
+      for (const key of ['--totality-p', '--totality-angle', '--halo']) button.style.removeProperty(key);
       button.setAttribute('aria-checked', String(!!target));
     }
 
@@ -193,7 +193,7 @@
         cancelAnimationFrame(frame);
         target = current();
         prepare();
-        button.classList.add('ec-drag');
+        button.classList.add('totality-drag');
       }
       // Ease out the grip offset toward the center without snapping to it.
       const distance = (e.clientX - d.center) / d.travel;

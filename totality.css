@@ -48,7 +48,7 @@ button.totality :where(span,svg) {
   inset: 0;
   overflow: hidden;
   border-radius: inherit;
-  opacity: calc(var(--night) * (1 - var(--totality, 0)));
+  opacity: calc(.5 * var(--night) * (1 - var(--totality, 0)));
 }
 .totality .totality-contours::before {
   content: "";
@@ -82,7 +82,13 @@ button.totality :where(span,svg) {
   top: 50%;
   transform: translate(-50%,-50%);
 }
-.totality .totality-sun { left: 25.5%; color: #f5eee7; opacity: clamp(0, (var(--totality-p) - .68) * 2.9, .9); }
+/* Balance the thin sun rays against the filled crescent as it waxes. */
+.totality .totality-sun {
+  width: calc(max(.1em, 15px) * (1 + var(--wax) / 3));
+  left: 25.5%;
+  color: #f5eee7;
+  opacity: clamp(0, (var(--totality-p) - .68) * 2.9, .9);
+}
 .totality .totality-moon { left: 74.5%; color: #50473f; opacity: clamp(0, (.32 - var(--totality-p)) * 2.9, .9); }
 .totality .totality-lens {
   inset: 6% auto 6% 2.6%;
@@ -219,7 +225,7 @@ button.totality.totality-drag { cursor: grabbing; }
     pointer-events:none;
     width:225%;
     height:270%;
-    opacity:calc(.64 * var(--halo));
+    opacity:calc(.5 * var(--halo));
     background:radial-gradient(ellipse,#ffbd6a88 0%,#ffb6564d 24%,#ffbb531a 42%,transparent 70%);
   }
   body[data-sky] button.totality.totality-drag:focus-visible { outline:none }

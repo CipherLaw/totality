@@ -208,22 +208,26 @@ test('the palette follows the drag continuously and reverses without a color ste
   await page.mouse.up();
 });
 
-test('contours recede at totality and the outer glow peaks at 64%', async t => {
+test('contours and outer glow peak at 50% and the sun grows toward night', async t => {
   const page = await open(t);
   const opacity = () => page.locator('.totality-contours').evaluate(el => Number(getComputedStyle(el).opacity));
   assert.equal(await opacity(), 0);
   const move = await startDrag(page);
   await move(.5);
   assert.equal(await opacity(), 0);
-  assert.equal(await button(page).evaluate(el => Number(getComputedStyle(el, '::before').opacity)), .64);
+  assert.equal(await button(page).evaluate(el => Number(getComputedStyle(el, '::before').opacity)), .5);
+  const sunWidth = () => page.locator('.totality-sun').evaluate(el => parseFloat(getComputedStyle(el).width));
+  assert.equal(await sunWidth(), 15);
   await move(.62);
   const midway = await opacity();
-  assert.ok(midway > 0 && midway < 1);
+  assert.ok(midway > 0 && midway < .5);
   await move(.74);
-  assert.equal(await opacity(), 1);
+  assert.equal(await opacity(), .5);
+  assert.equal(await sunWidth(), 20);
   await page.mouse.up();
   await idle(page);
-  assert.equal(await opacity(), 1);
+  assert.equal(await opacity(), .5);
+  assert.equal(await sunWidth(), 20);
   await page.emulateMedia({ forcedColors: 'active' });
   assert.equal(await page.locator('.totality-contours').isVisible(), false);
 });

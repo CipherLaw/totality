@@ -39,11 +39,24 @@ button.totality :where(span,svg) {
   width: 100%;
   height: .43em;
   border-radius: 1em;
-  background: linear-gradient(#312e2e, #211f20 55%, #35312f);
-  box-shadow: 0 .011em .035em rgb(32 21 12 / calc(.149 * var(--night))),
-    inset 0 0 .032em rgb(9 6 4 / calc(.2 * var(--night))),
-    0 0 .08em rgb(255 196 105 / calc(.28 * var(--totality, 0)));
+  background: #10282e;
+  box-shadow: 0 0 .08em rgb(255 196 105 / calc(.18 * var(--totality, 0)));
   isolation: isolate;
+}
+/* Clip only the moving contours so the halo can spill outside the track. */
+.totality .totality-contours {
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  opacity: calc(var(--night) * (1 - var(--totality, 0)));
+}
+.totality .totality-contours::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: repeating-radial-gradient(ellipse .23em .15em at 12% 95%,
+    transparent 0 26%, #5fc9cf59 28% 30%, transparent 32% 43%);
+  transform: translateX(calc(-.18em * var(--totality-p))) rotate(-13deg);
 }
 .totality .totality-track::before, .totality .totality-lens::before {
   content: "";
@@ -58,7 +71,7 @@ button.totality :where(span,svg) {
   inset: 0;
   border-radius: inherit;
   padding: var(--totality-edge);
-  background: linear-gradient(148deg, #fff 8%, #fff2 42%, #fff6 62%, #fff9ec 85%, #fff2);
+  background: #44878a;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -76,21 +89,11 @@ button.totality :where(span,svg) {
   width: 46.8%;
   border-radius: 1em;
   transform: translateX(calc(var(--totality-p) * 102.56%));
-  /* A continuous surface keeps the diamond on the ring in focus. */
-  background:
-    radial-gradient(ellipse at 50% 125%, rgb(255 217 166 / calc(.32 * var(--totality, 0))), transparent 59%),
-    linear-gradient(to bottom, rgb(255 255 255 / calc(.14 * (1 - var(--totality, 0)))), transparent 60%),
-    rgb(23 21 23 / calc(.66 - .47 * var(--totality, 0)));
-  backdrop-filter: blur(.018em);
-  box-shadow:
-    inset 0 0 .024em .002em rgb(255 255 255 / calc(.322 * var(--night))),
-    inset -.008em -.008em .014em rgb(255 239 216 / calc(.239 * var(--night))),
-    0 .008em .024em rgb(17 12 8 / calc(.349 * var(--night))),
-    .012em .012em .055em rgb(21 13 5 / calc(.161 * var(--night)));
+  background: color-mix(in srgb, #19434a, #19171f calc(100% * var(--totality, 0)));
 }
 .totality .totality-lens::after {
   padding: max(1px, .006em);
-  background: linear-gradient(145deg, #fff 10%, #fff5 32%, #fff2 65%, #fff8ef 86%, #fffc);
+  background: color-mix(in srgb, #44878a, #cfaa67 calc(64% * var(--totality, 0)));
 }
 .totality .totality-orbit {
   width: max(.145em, 22px);
@@ -153,10 +156,10 @@ button.totality :where(span,svg) {
 @media (forced-colors: active) {
   .totality .totality-track, .totality .totality-lens { outline: 1px solid ButtonText; }
   .totality .totality-lens { background: Highlight; forced-color-adjust: none; }
-  .totality .totality-orbit, .totality .totality-lens::before { display: none; }
+  .totality .totality-contours, .totality .totality-orbit, .totality .totality-lens::before { display: none; }
 }
 
-/* Slim the visible glass while preserving the button's full tap target. */
+/* Slim the visible track while preserving the button's full tap target. */
 button.totality .totality-track { height: max(32px, .32em); }
 @media (max-width: 520px) {
   .totality { --totality-width: 96px; }
@@ -165,7 +168,7 @@ button.totality .totality-track { height: max(32px, .32em); }
   .totality { --totality-width: 88px; }
 }
 
-/* Matte paper fades as the switch travels, revealing metal beneath the ring and moon. */
+/* Matte paper fades as the switch travels, revealing the teal contours. */
 @media (forced-colors: none) {
   .totality .totality-track::before {
     background: #f1f2f0;
@@ -216,7 +219,7 @@ button.totality.totality-drag { cursor: grabbing; }
     pointer-events:none;
     width:225%;
     height:270%;
-    opacity:var(--halo);
+    opacity:calc(.64 * var(--halo));
     background:radial-gradient(ellipse,#ffbd6a88 0%,#ffb6564d 24%,#ffbb531a 42%,transparent 70%);
   }
   body[data-sky] button.totality.totality-drag:focus-visible { outline:none }
@@ -243,27 +246,14 @@ button.totality.totality-drag { cursor: grabbing; }
     radial-gradient(circle farthest-corner at var(--origin), transparent 40%,#2815534f 79%,#61337455);
 }
 
-/* The existing one-pixel lens mask catches warm light only in transit. */
+/* Warm the rim during the eclipse without competing with the diamond. */
 body[data-sky] button.totality .totality-lens::after {
-  --gold: rgb(255 197 102 / var(--totality));
-  --glint: rgb(255 250 222 / var(--totality));
   opacity: max(var(--night), var(--totality));
-  background:
-    conic-gradient(from var(--totality-angle), var(--gold), var(--glint) 12%, var(--gold) 21%, transparent 36%,
-      var(--gold) 56%, var(--glint) 64%, var(--gold) 69%, transparent 84%, var(--gold)),
-    linear-gradient(145deg, #fff 10%, #fff5 32%, #fff2 65%, #fff8ef 86%, #fffc);
-}
-
-/* Clear the glass around the corona while the disk stays opaque. */
-body[data-sky] button.totality .totality-lens {
-  --smoke: calc(1 - var(--totality));
-  -webkit-backdrop-filter: blur(calc(.018em * var(--smoke) + .45px * var(--totality)));
-  backdrop-filter: blur(calc(.018em * var(--smoke) + .45px * var(--totality)));
 }
 body[data-sky] button.totality .totality-lens::before {
   opacity: calc((1 - var(--night)) * (1 - var(--totality)));
 }
-/* Bend the two etched marks inward as they emerge through the glass. */
+/* Move the two marks inward as the shadow passes. */
 body[data-sky] .totality .totality-sun {
   opacity: max(clamp(0, (var(--totality-p) - .68) * 2.9, .9), calc(.32 * var(--totality) * var(--totality)));
   transform: translate(calc(-50% + 20% * var(--totality)), -50%) scaleX(calc(1 + .15 * var(--totality)));

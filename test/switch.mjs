@@ -157,3 +157,53 @@ test('default storage and markup use Totality', async t => {
   await button(page).press('Space');
   assert.equal(await page.evaluate(() => sessionStorage.getItem('totality-theme')), 'dark');
 });
+
+test('the palette follows the drag continuously and reverses without a color step', async t => {
+  const page = await open(t);
+  const move = await startDrag(page);
+  await page.addStyleTag({ content: 'body { color: var(--totality-ink); background: var(--totality-paper) }' });
+  const palette = () => page.evaluate(() => {
+    // Compare rendered colors, not the subpixel precision of pointer coordinates.
+    const ctx = document.createElement('canvas').getContext('2d');
+    const rgb = color => {
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, 1, 1);
+      return [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
+    const body = getComputedStyle(document.body);
+    const read = (el, pseudo) => getComputedStyle(document.querySelector(el), pseudo);
+    return {
+      blend: +Number(body.getPropertyValue('--totality-blend')).toFixed(4),
+      ink: rgb(body.color),
+      paper: rgb(body.backgroundColor),
+      disc: rgb(read('.totality-disc', '::before').backgroundColor),
+      lens: read('.totality-lens').boxShadow,
+    };
+  });
+  const stops = [.15, .23, .24, .25, .26, .27, .36, .5, .8];
+  const samples = [];
+  for (const p of stops) {
+    await move(.26 + .48 * p);
+    samples.push(await palette());
+  }
+  for (let i = 2; i <= 5; i++) {
+    const step = samples[i].blend - samples[i - 1].blend;
+    assert.ok(step > 0 && step < .04);
+    for (const key of ['ink', 'paper']) {
+      const delta = Math.abs(samples[i][key][0] - samples[i - 1][key][0]);
+      assert.ok(delta > 0 && delta < 10, key + ' should change gradually');
+    }
+  }
+  assert.equal(samples.at(-1).blend, 1);
+  await page.mouse.up();
+  await idle(page);
+  assert.equal(await page.evaluate(() => document.body.style.getPropertyValue('--totality-blend')), '');
+  const { x, y, width, height } = await button(page).boundingBox();
+  await page.mouse.move(x + width * .74, y + height / 2);
+  await page.mouse.down();
+  for (const [i, p] of [...stops.entries()].reverse()) {
+    await move(.26 + .48 * p);
+    assert.deepEqual(await palette(), samples[i]);
+  }
+  await page.mouse.up();
+});

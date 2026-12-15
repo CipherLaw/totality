@@ -44,7 +44,7 @@ Replace the HTML, CSS and JavaScript together. The button now uses `class="total
 
 ## Styling
 
-Set the palette on the root. Use the two output colors on any opaque sections that should change with the sky. A theme-dependent logo can follow `body[data-sky="day"]` and `body[data-sky="night"]` while the switch moves.
+Set the palette on the root. Use the two output colors on any opaque sections that should change with the sky. During motion, `--totality-blend` eases from 0 at the light end to 1 at the midpoint and stays at 1 through night. Use it for opacity, or use its inverse percentage `--day` for color mixing. The `data-sky` day/night label is available for logic, but branching on it for colors creates a visible jump.
 
 ```css
 :root {
@@ -58,6 +58,7 @@ Set the palette on the root. Use the two output colors on any opaque sections th
 }
 button.totality { --totality-width: 112px; --totality-focus: currentColor; }
 article { background: var(--totality-paper); color: var(--totality-ink); }
+body[data-sky] .accent { color: color-mix(in srgb, #0b6e78 var(--day), #5fc9cf); }
 ```
 
 The controller uses one animation frame loop for the lens and the corona. The same position drives the CSS gradients and the diamond glint. During motion the body exposes `--totality` (0 to 1 and back), `--day` and `--nightfall` (percentages) for custom effects. The overlay and temporary properties are removed at rest.

@@ -1,4 +1,4 @@
-/*! Totality 0.2.0 | © 2026 CipherLaw | https://www.cipher.law/ | MIT | https://github.com/CipherLaw/totality */
+/*! Totality 0.3.0 | © 2026 CipherLaw | https://www.cipher.law/ | MIT | https://github.com/CipherLaw/totality */
 (() => {
   'use strict';
   if (window.totality) return;
@@ -100,17 +100,22 @@
       }
     }
 
+    // Ease the palette at the two ends and at midnight without slowing the lens.
+    const smooth = t => t * t * (3 - 2 * t);
+
     function paint(value) {
       p = clamp(value);
       button.style.setProperty('--totality-p', p);
       button.style.setProperty('--totality-angle', (p - .5) * 190 + 'deg');
       if (calm.matches) return;
-      const day = clamp(1 - 2 * p);
-      const night = clamp(2 * p - 1);
+      const blend = smooth(clamp(2 * p));
+      const night = smooth(clamp(2 * p - 1));
       const total = Math.sin(Math.PI * p) ** 2;
-      const phase = p < .247 ? 'day' : 'night';
+      // Keep the discrete label for hosts that use it. Colors follow the blend.
+      const phase = blend < .5 ? 'day' : 'night';
       if (sky.dataset.sky !== phase) sky.dataset.sky = phase;
-      sky.style.setProperty('--day', day * 100 + '%');
+      sky.style.setProperty('--totality-blend', blend);
+      sky.style.setProperty('--day', (1 - blend) * 100 + '%');
       sky.style.setProperty('--nightfall', night * 100 + '%');
       sky.style.setProperty('--totality', total);
       layer.style.opacity = total;
@@ -133,7 +138,7 @@
       p = target = current();
       layer.remove();
       delete sky.dataset.sky;
-      for (const key of ['--totality', '--day', '--nightfall']) sky.style.removeProperty(key);
+      for (const key of ['--totality', '--totality-blend', '--day', '--nightfall']) sky.style.removeProperty(key);
       for (const key of ['--totality-p', '--totality-angle', '--halo']) button.style.removeProperty(key);
       button.setAttribute('aria-checked', String(!!target));
     }

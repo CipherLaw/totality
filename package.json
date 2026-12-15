@@ -1,6 +1,6 @@
 {
   "name": "@cipherlaw/totality",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A draggable light and dark switch that sweeps a golden arc across the page.",
   "author": {
     "name": "CipherLaw",

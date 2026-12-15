@@ -39,11 +39,7 @@ button.totality :where(span,svg) {
   width: 100%;
   height: .43em;
   border-radius: 1em;
-  background:
-    radial-gradient(ellipse at 5% 118%, #ffe6ca52, transparent 53%),
-    linear-gradient(155deg, #fff2, transparent 38%, #4126090d 60%, #fff2),
-    linear-gradient(105deg, #37312fbd, #151314e8 48%, #342e2cdf),
-    #312a25;
+  background: linear-gradient(#312e2e, #211f20 55%, #35312f);
   box-shadow: 0 .011em .035em rgb(32 21 12 / calc(.149 * var(--night))),
     inset 0 0 .032em rgb(9 6 4 / calc(.2 * var(--night))),
     0 0 .08em rgb(255 196 105 / calc(.28 * var(--totality, 0)));
@@ -54,11 +50,7 @@ button.totality :where(span,svg) {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background:
-    linear-gradient(152deg, #fff9, transparent 41%, #69523d12 60%, #fff6),
-    linear-gradient(20deg, #ede5dc, #d4cdc7 43%, #f3ede7 78%, #d3ccc6);
   opacity: calc(1 - var(--night));
-  box-shadow: inset 0 0 .035em #6e554332, inset 0 .006em .012em #fff8;
 }
 .totality .totality-track::after, .totality .totality-lens::after {
   content: "";
@@ -84,23 +76,17 @@ button.totality :where(span,svg) {
   width: 46.8%;
   border-radius: 1em;
   transform: translateX(calc(var(--totality-p) * 102.56%));
+  /* A continuous surface keeps the diamond on the ring in focus. */
   background:
-    radial-gradient(ellipse at 86% 97%, #ffe2c857, transparent 40%),
-    linear-gradient(148deg, transparent 65%, #ffeadc14 65.5%, transparent 83%),
-    linear-gradient(20deg, #d9c3af33, #10101277 45%, #ffffff0a 46%, #ffffff40 92%),
-    #171517a8;
+    radial-gradient(ellipse at 50% 125%, rgb(255 217 166 / calc(.32 * var(--totality, 0))), transparent 59%),
+    linear-gradient(to bottom, rgb(255 255 255 / calc(.14 * (1 - var(--totality, 0)))), transparent 60%),
+    rgb(23 21 23 / calc(.66 - .47 * var(--totality, 0)));
   backdrop-filter: blur(.018em);
   box-shadow:
     inset 0 0 .024em .002em rgb(255 255 255 / calc(.322 * var(--night))),
     inset -.008em -.008em .014em rgb(255 239 216 / calc(.239 * var(--night))),
     0 .008em .024em rgb(17 12 8 / calc(.349 * var(--night))),
     .012em .012em .055em rgb(21 13 5 / calc(.161 * var(--night)));
-}
-.totality .totality-lens::before {
-  background:
-    linear-gradient(146deg, transparent 46%, #fff2 46.5%, transparent 77%),
-    linear-gradient(30deg, #f1e5d8d9, #e7ddd6c9 56%, #f7ede4b8);
-  box-shadow: inset 0 .012em .02em #53494175, inset 0 -.008em .016em #fffb, inset .004em -.005em .008em #fff6;
 }
 .totality .totality-lens::after {
   padding: max(1px, .006em);
@@ -268,23 +254,9 @@ body[data-sky] button.totality .totality-lens::after {
     linear-gradient(145deg, #fff 10%, #fff5 32%, #fff2 65%, #fff8ef 86%, #fffc);
 }
 
-/* A diagonal reflection moves against the thumb. Thin the metal coating
-   as the lens passes over the sun and moon, leaving the disk itself opaque. */
+/* Clear the glass around the corona while the disk stays opaque. */
 body[data-sky] button.totality .totality-lens {
-  --shine: calc(124% - 122% * var(--totality-p));
   --smoke: calc(1 - var(--totality));
-  background:
-    linear-gradient(112deg, transparent calc(var(--shine) - 24%),
-      rgb(255 243 222 / calc(.16 * var(--totality))) calc(var(--shine) - 5%),
-      rgb(255 254 243 / calc(.53 * var(--totality))) var(--shine),
-      rgb(255 236 187 / calc(.09 * var(--totality))) calc(var(--shine) + 3%),
-      transparent calc(var(--shine) + 15%)),
-    radial-gradient(ellipse at 50% 125%, rgb(255 217 166 / calc(.46 * var(--totality))), transparent 59%),
-    linear-gradient(175deg, rgb(206 227 255 / calc(.37 * var(--totality))), transparent 43%, rgb(6 10 35 / calc(.39 * var(--totality))) 77%),
-    radial-gradient(ellipse at 86% 97%, #ffe2c857, transparent 40%),
-    linear-gradient(148deg, transparent 65%, rgb(255 234 220 / calc(.08 * var(--smoke))) 65.5%, transparent 83%),
-    linear-gradient(20deg, rgb(217 193 175 / calc(.2 * var(--smoke))), rgb(16 16 18 / calc(.46 * var(--smoke))) 45%, rgb(255 255 255 / calc(.04 * var(--smoke))) 46%, rgb(255 255 255 / calc(.25 * var(--smoke))) 92%),
-    rgb(23 21 23 / calc(.66 - .47 * var(--totality)));
   -webkit-backdrop-filter: blur(calc(.018em * var(--smoke) + .45px * var(--totality)));
   backdrop-filter: blur(calc(.018em * var(--smoke) + .45px * var(--totality)));
 }
